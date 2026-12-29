@@ -1,0 +1,6 @@
+const p=require('C:/Users/acer/Desktop/New folder/portfolio-videos/project/node_modules/puppeteer-core');
+(async()=>{const b=await p.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:'new'});const w=t=>new Promise(r=>setTimeout(r,t));const er=[];
+const og=async()=>{const g=await b.newPage();await g.setViewport({width:1200,height:630});await g.goto('http://127.0.0.1:4390/');await w(3800);await g.screenshot({path:__dirname+'/../public/img/og.jpg',type:'jpeg',quality:86});
+await g.setViewport({width:1440,height:900});await w(400);await g.click('.sel button:nth-child(3)');await w(380);await g.screenshot({path:__dirname+'/shots/blur.jpg',type:'jpeg',quality:75})};
+await og();for(const[n,r]of[['p1','about'],['p2','work'],['p3','work/folklore-files'],['p4','notes'],['p5','contact']]){const g=await b.newPage();g.on('pageerror',e=>er.push(e.message));await g.setViewport({width:390,height:844,isMobile:true,hasTouch:true});await g.goto('http://127.0.0.1:4390/#/'+r);await w(2700);const H=await g.evaluate(()=>document.documentElement.scrollHeight);for(let y=0;y<H;y+=700){await g.evaluate(y=>scrollTo({top:y,behavior:'instant'}),y);await w(160)}await w(900);await g.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await w(200);await g.screenshot({path:__dirname+`/shots/${n}.png`,fullPage:true})}
+console.log(er);await b.close()})()
